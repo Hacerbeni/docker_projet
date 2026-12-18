@@ -20,7 +20,7 @@ API REST de gestion d'utilisateurs construite avec Node.js, Express et PostgreSQ
 - Stockage PostgreSQL via `pg`, sans ORM.
 - Création initiale de la table `users` par `database/init.sql`.
 - Contrôle de disponibilité de l'API et de PostgreSQL avec `/health`.
-- Validation des données lors de la création d'un utilisateur.
+- Validation des champs requis et des identifiants utilisateur.
 - Compose attend que PostgreSQL soit sain avant de démarrer l'API.
 
 ## Prérequis
@@ -142,7 +142,7 @@ La requête attend un corps JSON contenant un nom et une adresse e-mail :
 ```powershell
 curl.exe -X POST http://localhost:3000/api/users `
   -H "Content-Type: application/json" `
-  -d '{\"name\":\"Alice\",\"email\":\"alice@example.com\"}'
+  -d '{"name":"Alice","email":"alice@example.com"}'
 ```
 
 ### Lister les utilisateurs
